@@ -1,10 +1,10 @@
-@props(['url', 'title' => null, 'width' => null, 'height' => null])
+@props(['url', 'title' => null, 'width' => null, 'height' => null, 'score' => null])
 
 <div class="image-container rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-[1.02]">
     <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">
-        <img 
-            src="{{ $url }}" 
-            alt="{{ $title ?? 'Post image' }}" 
+        <img
+            src="{{ $url }}"
+            alt="{{ $title ?? 'Post image' }}"
             class="w-full h-auto object-cover"
             loading="lazy"
             decoding="async"
@@ -12,10 +12,16 @@
             @if($height) height="{{ $height }}" @endif
         >
     </a>
-    <button 
-        class="bookmark-btn" 
-        onclick="toggleBookmark({{ json_encode(['url' => $url, 'title' => $title, 'width' => $width, 'height' => $height]) }}, this)" 
-        data-url="{{ $url }}" 
+    @if($score !== null)
+        <div class="upvotes-badge" title="Upvotes">
+            <i class="fas fa-arrow-up"></i>
+            <span>{{ number_format($score) }}</span>
+        </div>
+    @endif
+    <button
+        class="bookmark-btn"
+        onclick="toggleBookmark({{ json_encode(['url' => $url, 'title' => $title, 'width' => $width, 'height' => $height]) }}, this)"
+        data-url="{{ $url }}"
         title="Bookmark station"
     >
         <i class="fas fa-star"></i>
