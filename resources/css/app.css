@@ -60,6 +60,21 @@
         @apply relative rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-[1.02] mb-4;
         scroll-snap-align: start;
         width: 100%;
+        background-color: #1a1a1a;
+    }
+
+    .content-container.grid-layout .image-container > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+    }
+
+    .content-container.grid-layout .image-container img {
+        object-fit: contain;
+        width: auto;
+        max-width: 100%;
+        height: auto;
     }
 
     @screen sm {
