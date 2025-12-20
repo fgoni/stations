@@ -60,7 +60,9 @@
         @apply relative rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-[1.02] mb-4;
         scroll-snap-align: start;
         width: 100%;
-        background-color: #1a1a1a;
+        display: grid;
+        place-content: center;
+        background: hsl(358.87deg 1.64% 8.74%);
     }
 
     .content-container.grid-layout .image-container > a {
