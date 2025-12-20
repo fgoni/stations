@@ -23,15 +23,7 @@ class Reddit
         $cacheKey = "posts.{$subreddit}";
 
         return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($subreddit) {
-            $posts = $this->fetchPosts($subreddit);
-
-            // Transform image URLs to use our proxy
-            return $posts->map(function ($post) {
-                if (isset($post->url) && str_contains($post->url, 'i.redd.it')) {
-                    $post->url = route('image.proxy', ['url' => base64_encode($post->url)]);
-                }
-                return $post;
-            });
+            return $this->fetchPosts($subreddit);
         });
     }
 
