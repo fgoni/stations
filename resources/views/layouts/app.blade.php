@@ -103,8 +103,10 @@
     <script src="{{ asset('js/modal.js') }}" defer></script>
     <script src="{{ asset('js/layout.js') }}" defer></script>
     <script src="{{ asset('js/dropdown.js') }}" defer></script>
+    <script src="{{ asset('js/bookmarks.js') }}" defer></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js" defer></script>
 </head>
 <body class="antialiased flex flex-col">
     <div class="relative">
