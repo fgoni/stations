@@ -57,13 +57,36 @@
             color: #FFD700;
         }
         .toastify {
-            background: white;
-            color: black;
-            border: 1px solid black;
-            border-radius: 8px;
-            padding: 12px 20px;
+            background: #2d2d2d;
+            color: #f5f5f5;
+            border: 1px solid #404040;
+            border-radius: 12px;
+            padding: 16px 20px;
             font-weight: 500;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            font-size: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            gap: 12px;
+            animation: slideIn 0.3s ease-out;
+        }
+        .toastify.toast-success {
+            background: linear-gradient(135deg, #1f4620 0%, #2d5a2d 100%);
+            border-color: #4a7c4e;
+        }
+        .toastify.toast-default {
+            background: linear-gradient(135deg, #2d2d2d 0%, #363636 100%);
+            border-color: #404040;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
         .dropdown {
             position: relative;

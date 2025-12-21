@@ -38,11 +38,8 @@ const BookmarkManager = {
             duration: 3000,
             gravity: "top",
             position: "right",
-            style: {
-                background: "white",
-                color: "black",
-                border: "1px solid black",
-            }
+            className: isBookmarked ? "toast-success" : "toast-default",
+            style: {}
         }).showToast();
     },
 
