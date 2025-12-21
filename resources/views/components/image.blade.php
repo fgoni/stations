@@ -20,7 +20,7 @@
     @endif
     <button
         class="bookmark-btn"
-        onclick="toggleBookmark({{ json_encode(['url' => $url, 'title' => $title, 'width' => $width, 'height' => $height]) }}, this)"
+        onclick="BookmarkManager.toggleBookmark({{ json_encode(['url' => $url, 'title' => $title, 'width' => $width, 'height' => $height]) }}, this)"
         data-url="{{ $url }}"
         title="Bookmark station"
     >
