@@ -37,7 +37,7 @@ const BookmarkManager = {
             text: message,
             duration: 3000,
             gravity: "top",
-            position: "right",
+            position: "center",
             className: isBookmarked ? "toast-success" : "toast-default",
             style: {}
         }).showToast();
