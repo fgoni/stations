@@ -23,8 +23,7 @@ class Reddit
         $cacheKey = "posts.{$subreddit}";
 
         return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($subreddit) {
-            $posts = $this->fetchPosts($subreddit);
-            return $posts;
+            return $this->fetchPosts($subreddit);
         });
     }
 
@@ -75,7 +74,6 @@ class Reddit
                         // Add image dimensions to reduce layout shifts
                         $post->image_width = 800; // Default width
                         $post->image_height = 600; // Default height
-                        $post->description = $post->selftext ?? null; // Get post description
                         return $post;
                     });
             } catch (\Exception $e) {
