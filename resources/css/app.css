@@ -94,6 +94,14 @@
     .image-container {
         @apply relative rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-[1.02];
         scroll-snap-align: start;
+        aspect-ratio: auto; /* Let the image determine the aspect ratio */
+        min-height: 200px; /* Minimum height to prevent too small images */
+        max-height: 600px; /* Maximum height to prevent too large images */
+    }
+
+    .image-container img {
+        @apply w-full h-full object-contain; /* Changed from object-cover to object-contain */
+        z-index: 0;
     }
 
     .bookmark-btn {
@@ -133,5 +141,30 @@
 
     .dropdown-content a.active {
         @apply bg-gray-700;
+    }
+
+    .post-title-overlay {
+        @apply transition-opacity duration-300;
+        z-index: 2; /* Higher than description overlay */
+    }
+
+    .post-description-overlay {
+        @apply transition-opacity duration-300 border border-red-500; /* Temporary border for debugging */
+        z-index: 1; /* Ensure it is above the image */
+    }
+
+    .image-container:hover .post-title-overlay,
+    .image-container:hover .post-description-overlay {
+        @apply opacity-100;
+    }
+
+    .image-container:hover .post-description-overlay {
+        /* Ensure it covers the whole image, allowing for scrolling if content is long */
+        @apply flex items-center justify-center;
+    }
+
+    .image-container:hover .post-title-overlay {
+        /* Make sure title remains visible over description if both are present */
+        z-index: 2; /* Higher than description overlay */
     }
 }

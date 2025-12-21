@@ -57,11 +57,23 @@
                 div.appendChild(link);
                 div.appendChild(button);
                 
+                // Add title overlay
                 if (station.title) {
                     const titleDiv = document.createElement('div');
-                    titleDiv.className = 'absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-2';
+                    titleDiv.className = 'post-title-overlay absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-2';
                     titleDiv.textContent = station.title;
                     div.appendChild(titleDiv);
+                }
+
+                // Add description overlay
+                if (station.description) {
+                    const descriptionDiv = document.createElement('div');
+                    descriptionDiv.className = 'post-description-overlay absolute inset-0 bg-black bg-opacity-75 text-white p-4 overflow-auto opacity-0 transition-opacity duration-300 flex items-center justify-center';
+                    const p = document.createElement('p');
+                    p.className = 'text-center text-sm';
+                    p.textContent = station.description;
+                    descriptionDiv.appendChild(p);
+                    div.appendChild(descriptionDiv);
                 }
                 
                 fragment.appendChild(div);
