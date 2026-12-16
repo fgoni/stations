@@ -172,7 +172,7 @@
         @yield('content')
     </main>
     <footer class="mt-auto py-4 text-center text-gray-400 text-sm">
-        Made with ❤️ by <a href="https://coffeedevs.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">CoffeeDevs</a>
+        Made with ❤️ by <a href="https://www.facundogoni.com.ar" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">Facundo Goñi</a>
     </footer>
 
     <!-- The Modal -->
